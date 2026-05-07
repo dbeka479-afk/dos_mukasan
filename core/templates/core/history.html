@@ -1,0 +1,137 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}История — Дос-Мукасан{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HERO -->
+<section class="page-hero page-hero--dark">
+  <div class="container">
+    <p class="section-label">О группе</p>
+    <h1 class="page-hero__title">История</h1>
+    <p class="page-hero__sub">
+      Полвека казахской музыки — от алматинских дворов до мировых сцен
+    </p>
+  </div>
+</section>
+
+<div class="ornament-divider"></div>
+
+<!-- ВВОДНЫЙ ТЕКСТ -->
+<section class="section">
+  <div class="container container--narrow">
+    <p class="lead-text">
+      «Дос-Мукасан» — легендарная казахская музыкальная группа, основанная в
+      1967 году в Алма-Ате. Название группы образовано из первых слогов имён
+      трёх основателей: <strong>Дос</strong>ым Сейітова,
+      <strong>Му</strong>кагали Макатаева и <strong>Сан</strong>жара Жаксыбекова.
+    </p>
+  </div>
+</section>
+
+<!-- ТАЙМЛАЙН -->
+<section class="section section--alt">
+  <div class="container">
+    <p class="section-label">Хронология</p>
+    <h2 class="section__title">Ключевые даты</h2>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <p class="timeline-item__year">1967</p>
+        <h3 class="timeline-item__title">Основание группы</h3>
+        <p class="timeline-item__text">
+          Три студента Алма-Атинского государственного университета
+          объединились, чтобы создать нечто новое — синтез казахской
+          народной музыки и западного рока. Первые репетиции проходили
+          в студенческом общежитии на улице Тимирязева.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <p class="timeline-item__year">1971</p>
+        <h3 class="timeline-item__title">Дебютный альбом</h3>
+        <p class="timeline-item__text">
+          Выход первого студийного альбома «Біз — Дос-Мукасан»
+          на фирме «Мелодия». Тираж разошёлся за несколько дней.
+          Песня «Достар-ай» стала неофициальным гимном казахской молодёжи.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <p class="timeline-item__year">1975</p>
+        <h3 class="timeline-item__title">Расцвет и всесоюзная слава</h3>
+        <p class="timeline-item__text">
+          Группа выступает на всесоюзных конкурсах, гастролирует по всему
+          СССР. Альбом «Жігіттер» закрепляет статус главной казахской
+          рок-группы эпохи.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <p class="timeline-item__year">1980-е</p>
+        <h3 class="timeline-item__title">Эволюция звука</h3>
+        <p class="timeline-item__text">
+          Группа экспериментирует с электронными инструментами, не теряя
+          национального колорита. Новые участники привносят джазовые
+          и фолк-элементы в аранжировки.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <p class="timeline-item__year">1991</p>
+        <h3 class="timeline-item__title">Независимый Казахстан</h3>
+        <p class="timeline-item__text">
+          С обретением Казахстаном независимости «Дос-Мукасан» становится
+          символом национальной культурной идентичности. Концерты собирают
+          десятки тысяч зрителей.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <p class="timeline-item__year">2017</p>
+        <h3 class="timeline-item__title">50 лет на сцене</h3>
+        <p class="timeline-item__text">
+          Юбилейный тур по городам Казахстана. Торжественный концерт
+          в Государственной академической филармонии им. Жамбыла в Алматы.
+          Группе присвоено звание «Народный коллектив Казахстана».
+        </p>
+      </div>
+
+      {% if albums %}
+      <div class="timeline-item timeline-item--albums">
+        <p class="timeline-item__year">Дискография</p>
+        <h3 class="timeline-item__title">Все альбомы по годам</h3>
+        <div class="timeline-albums">
+          {% for album in albums %}
+          <a href="{% url 'core:album_detail' album.slug %}"
+             class="timeline-album-chip">
+            <span class="timeline-album-chip__year">{{ album.year }}</span>
+            <span class="timeline-album-chip__title">{{ album.title }}</span>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+    </div>
+  </div>
+</section>
+
+<!-- ЦИТАТА -->
+<section class="section">
+  <div class="container container--narrow">
+    <blockquote class="pullquote">
+      <p class="pullquote__text">
+        «Мы пели по-казахски в эпоху, когда это было непросто.
+        Мы верили, что наш язык — это музыка сама по себе.»
+      </p>
+      <footer class="pullquote__author">
+        — Досым Сейітов, основатель группы
+      </footer>
+    </blockquote>
+  </div>
+</section>
+
+{% endblock %}

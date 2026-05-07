@@ -1,0 +1,57 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}{{ album.title }} — Дос-Мукасан{% endblock %}
+
+{% block content %}
+<section class="album-hero">
+  <div class="container album-hero__inner">
+    <img src="{{ album.cover.url }}" alt="{{ album.title }}" class="album-cover">
+    <div class="album-meta">
+      <h1 class="album-title">{{ album.title }}</h1>
+      <p class="album-year">{{ album.year }}</p>
+      <p class="album-desc">{{ album.description }}</p>
+      <div class="album-members">
+        {% for m in album.members.all %}
+          <a href="{% url 'core:member_detail' m.slug %}" class="member-chip">
+            <img src="{{ m.photo.url }}" alt="{{ m.name }}">
+            {{ m.name }}
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tracklist container">
+  <h2>Треклист</h2>
+  <ol class="track-list">
+    {% for song in songs %}
+    <li class="track-item {% if song.audio_file %}track--playable{% endif %}"
+        data-song-id="{{ song.id }}"
+        data-url="{% if song.audio_file %}{{ song.audio_file.url }}{% endif %}"
+        data-title="{{ song.title }}"
+        data-album="{{ album.title }}">
+
+      <span class="track-num">{{ song.track_number }}</span>
+      <span class="track-name">{{ song.title }}</span>
+      <span class="track-duration">{{ song.duration_display }}</span>
+
+      {% if song.audio_file %}
+        <button class="btn-play-track" aria-label="Воспроизвести {{ song.title }}">
+          ▶
+        </button>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // Передаём плейлист из Django в JavaScript
+  window.PLAYLIST = {{ playlist|safe }};
+  window.ALBUM_COVER = "{{ album.cover.url }}";
+</script>
+{% endblock %}

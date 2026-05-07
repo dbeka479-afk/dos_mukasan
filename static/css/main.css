@@ -1,0 +1,1195 @@
+/* ============================================
+   DESIGN TOKENS — цвета и типографика
+   ============================================ */
+:root {
+  /* Фирменные цвета — золото Казахстана */
+  --gold:        #C9933A;
+  --gold-light:  #E8B96A;
+  --gold-pale:   #FDF3E3;
+
+  /* Тёплый фон — как старая фотобумага */
+  --warm-bg:     #FAF6EF;
+  --warm-mid:    #F0E9DC;
+  --warm-dark:   #E0D5C5;
+
+  /* Акценты */
+  --rust:        #8B3A1E;   /* Красно-коричневый */
+  --ink:         #1A1208;   /* Почти чёрный, тёплый */
+
+  /* Шрифты */
+  --serif:       'Playfair Display', Georgia, serif;
+  --sans:        'Inter', system-ui, sans-serif;
+
+  /* Отступы */
+  --container:   1200px;
+  --gap:         32px;
+
+  /* Переходы */
+  --ease:        cubic-bezier(0.4, 0, 0.2, 1);
+  --dur:         200ms;
+}
+
+
+/* ============================================
+   БАЗОВЫЙ СБРОС И ТИПОГРАФИКА
+   ============================================ */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family:      var(--sans);
+  font-size:        16px;
+  line-height:      1.7;
+  color:            var(--ink);
+  background-color: var(--warm-bg);
+  margin:           0;
+}
+
+h1, h2, h3, h4 {
+  font-family:  var(--serif);
+  font-weight:  700;
+  line-height:  1.15;
+  margin-top:   0;
+}
+
+h1 { font-size: clamp(2.5rem, 6vw, 4rem); }
+h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); }
+h3 { font-size: 1.4rem; }
+
+a { color: var(--gold); text-decoration: none; }
+a:hover { color: var(--gold-light); }
+
+img { max-width: 100%; display: block; }
+
+
+/* ============================================
+   УТИЛИТЫ
+   ============================================ */
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gap);
+}
+
+.section { padding: 80px 0; }
+.section--alt { background: var(--warm-mid); }
+
+/* Декоративный лейбл над заголовком */
+.section-label {
+  font-size:      0.65rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color:          var(--gold);
+  font-weight:    600;
+  margin-bottom:  12px;
+}
+
+/* Разделитель — казахский орнаментальный паттерн */
+.ornament-divider {
+  height: 20px;
+  position: relative;
+  overflow: hidden;
+  background: var(--warm-mid);
+}
+
+.ornament-divider::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      var(--gold)      0px,
+      var(--gold)      2px,
+      transparent      2px,
+      transparent      14px,
+      var(--rust)      14px,
+      var(--rust)      16px,
+      transparent      16px,
+      transparent      28px
+    );
+  opacity: 0.3;
+}
+
+
+/* ============================================
+   НАВИГАЦИЯ
+   ============================================ */
+.navbar {
+  position:   sticky;
+  top:        0;
+  z-index:    100;
+  background: var(--ink);
+  border-bottom: 2px solid var(--gold);
+}
+
+.navbar__inner {
+  display:        flex;
+  align-items:    center;
+  justify-content: space-between;
+  height:         64px;
+}
+
+.nav-brand {
+  display:        flex;
+  flex-direction: column;
+  gap:            1px;
+}
+
+.nav-brand__name {
+  font-family:     var(--serif);
+  font-size:       1.25rem;
+  font-weight:     700;
+  color:           var(--gold);
+  letter-spacing:  0.1em;
+}
+
+.nav-brand__sub {
+  font-size:      0.6rem;
+  color:          var(--gold-light);
+  letter-spacing: 0.25em;
+  opacity:        0.7;
+}
+
+.nav-links {
+  display:    flex;
+  gap:        28px;
+  list-style: none;
+  margin:     0;
+  padding:    0;
+}
+
+.nav-links a {
+  font-size:      0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color:          #aaa;
+  position:       relative;
+  padding-bottom: 4px;
+  transition:     color var(--dur) var(--ease);
+}
+
+/* Подчёркивание при hover */
+.nav-links a::after {
+  content:    '';
+  position:   absolute;
+  bottom:     0; left: 0;
+  width:      0; height: 1px;
+  background: var(--gold);
+  transition: width var(--dur) var(--ease);
+}
+
+.nav-links a:hover        { color: var(--gold); }
+.nav-links a:hover::after { width: 100%; }
+
+/* Гамбургер */
+.nav-toggle {
+  display:    none;
+  background: none;
+  border:     none;
+  color:      var(--gold);
+  font-size:  1.5rem;
+  cursor:     pointer;
+}
+
+
+/* ============================================
+   HERO — главный экран
+   ============================================ */
+.hero {
+  position:   relative;
+  background: var(--ink);
+  min-height: 85vh;
+  display:    flex;
+  align-items: center;
+  overflow:   hidden;
+}
+
+/* Декоративный SVG-орнамент в углу */
+.hero__ornament {
+  position:   absolute;
+  right:      -80px;
+  top:        -80px;
+  width:      550px;
+  height:     550px;
+  opacity:    0.06;
+  pointer-events: none;
+}
+
+.hero__content {
+  position:   relative;
+  z-index:    2;
+  max-width:  600px;
+}
+
+.hero__kaz {
+  font-size:      0.7rem;
+  letter-spacing: 0.4em;
+  color:          var(--gold);
+  text-transform: uppercase;
+  margin-bottom:  20px;
+}
+
+.hero__title {
+  color:         #fff;
+  margin-bottom: 8px;
+}
+
+.hero__title em {
+  font-style: italic;
+  color:      var(--gold);
+}
+
+.hero__year {
+  font-size:      0.8rem;
+  letter-spacing: 0.2em;
+  color:          #666;
+  margin-bottom:  24px;
+}
+
+.hero__desc {
+  font-size:     1rem;
+  color:         #999;
+  max-width:     480px;
+  margin-bottom: 36px;
+}
+
+.hero__actions {
+  display: flex;
+  gap:     16px;
+  flex-wrap: wrap;
+}
+
+
+/* ============================================
+   КНОПКИ
+   ============================================ */
+.btn {
+  display:        inline-flex;
+  align-items:    center;
+  gap:            8px;
+  font-family:    var(--sans);
+  font-size:      0.75rem;
+  font-weight:    600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding:        14px 32px;
+  border:         none;
+  cursor:         pointer;
+  transition:     background var(--dur) var(--ease),
+                  color      var(--dur) var(--ease),
+                  transform  var(--dur) var(--ease);
+}
+
+.btn:active { transform: scale(0.98); }
+
+.btn--primary {
+  background: var(--gold);
+  color:      var(--ink);
+}
+.btn--primary:hover { background: var(--gold-light); color: var(--ink); }
+
+.btn--ghost {
+  background:   transparent;
+  color:        #aaa;
+  border:       1px solid #444;
+}
+.btn--ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+
+/* ============================================
+   КАРТОЧКИ АЛЬБОМОВ
+   ============================================ */
+.albums-grid {
+  display:               grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap:                   24px;
+}
+
+.album-card {
+  cursor:     pointer;
+  transition: transform var(--dur) var(--ease);
+}
+
+.album-card:hover { transform: translateY(-6px); }
+
+.album-card__cover {
+  aspect-ratio: 1;
+  overflow:     hidden;
+  position:     relative;
+  margin-bottom: 12px;
+  background:   var(--warm-dark);
+}
+
+.album-card__cover img {
+  width:      100%;
+  height:     100%;
+  object-fit: cover;
+  transition: transform 400ms var(--ease);
+}
+
+.album-card:hover .album-card__cover img {
+  transform: scale(1.06);
+}
+
+/* Оверлей с кнопкой Play */
+.album-card__overlay {
+  position:    absolute;
+  inset:       0;
+  background:  rgba(26, 18, 8, 0.6);
+  display:     flex;
+  align-items: center;
+  justify-content: center;
+  opacity:     0;
+  transition:  opacity var(--dur) var(--ease);
+}
+
+.album-card:hover .album-card__overlay { opacity: 1; }
+
+.album-card__play-btn {
+  width:       56px;
+  height:      56px;
+  border-radius: 50%;
+  border:      2px solid var(--gold);
+  background:  transparent;
+  color:       var(--gold);
+  font-size:   1.2rem;
+  cursor:      pointer;
+  display:     flex;
+  align-items: center;
+  justify-content: center;
+  transition:  background var(--dur), transform var(--dur);
+}
+
+.album-card__play-btn:hover {
+  background:  var(--gold);
+  color:       var(--ink);
+  transform:   scale(1.1);
+}
+
+/* Золотая черта под названием */
+.album-card__bar {
+  height:     2px;
+  background: var(--gold);
+  width:      0;
+  transition: width 300ms var(--ease);
+}
+.album-card:hover .album-card__bar { width: 100%; }
+
+.album-card__title {
+  font-size:   0.9rem;
+  font-weight: 600;
+  margin-top:  10px;
+  color:       var(--ink);
+}
+
+.album-card__year {
+  font-size: 0.8rem;
+  color:     #888;
+}
+
+
+/* ============================================
+   ТРЕКЛИСТ
+   ============================================ */
+.track-list {
+  list-style: none;
+  padding:    0;
+  margin:     0;
+  border-top: 1px solid var(--warm-dark);
+}
+
+.track-item {
+  display:     flex;
+  align-items: center;
+  gap:         16px;
+  padding:     14px 0;
+  border-bottom: 1px solid var(--warm-dark);
+  transition:  background var(--dur);
+}
+
+.track-item:hover { background: var(--warm-mid); padding-left: 8px; }
+
+.track-num {
+  font-size: 0.75rem;
+  color:     #aaa;
+  width:     24px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.track-name {
+  flex:        1;
+  font-size:   0.9rem;
+  font-weight: 500;
+}
+
+.track-duration {
+  font-size:     0.8rem;
+  color:         #888;
+  font-variant-numeric: tabular-nums;
+}
+
+.track--active .track-name { color: var(--gold); }
+.track--active .track-num  { color: var(--gold); }
+
+/* Кнопка воспроизведения */
+.btn-play-track {
+  background:    none;
+  border:        none;
+  color:         #ccc;
+  cursor:        pointer;
+  font-size:     0.85rem;
+  padding:       6px;
+  border-radius: 50%;
+  transition:    color var(--dur), background var(--dur);
+}
+
+.btn-play-track:hover {
+  color:       var(--gold);
+  background:  var(--warm-dark);
+}
+
+
+/* ============================================
+   УЧАСТНИКИ
+   ============================================ */
+.members-grid {
+  display:               grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap:                   32px;
+}
+
+.member-card {
+  text-align: center;
+}
+
+.member-card__photo {
+  width:         160px;
+  height:        160px;
+  border-radius: 50%;
+  object-fit:    cover;
+  margin:        0 auto 16px;
+  border:        3px solid var(--warm-dark);
+  transition:    border-color var(--dur);
+}
+
+.member-card:hover .member-card__photo {
+  border-color: var(--gold);
+}
+
+.member-card__name {
+  font-family:   var(--serif);
+  font-size:     1.1rem;
+  font-weight:   700;
+  margin-bottom: 4px;
+}
+
+.member-card__role {
+  font-size:      0.8rem;
+  color:          #888;
+  letter-spacing: 0.05em;
+}
+
+
+/* ============================================
+   ГАЛЕРЕЯ — масонри-сетка
+   ============================================ */
+.gallery-grid {
+  columns:     3;
+  gap:         12px;
+  column-gap:  12px;
+}
+
+@media (max-width: 768px) { .gallery-grid { columns: 2; } }
+
+.gallery-item {
+  break-inside: avoid;
+  margin-bottom: 12px;
+  overflow:      hidden;
+  cursor:        pointer;
+  position:      relative;
+}
+
+.gallery-item img {
+  width:      100%;
+  display:    block;
+  transition: transform 400ms var(--ease);
+}
+
+.gallery-item:hover img { transform: scale(1.04); }
+
+.gallery-item__caption {
+  position:   absolute;
+  bottom:     0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(26,18,8,0.85));
+  color:      #fff;
+  font-size:  0.75rem;
+  padding:    20px 12px 10px;
+  opacity:    0;
+  transition: opacity var(--dur);
+}
+
+.gallery-item:hover .gallery-item__caption { opacity: 1; }
+
+
+/* ============================================
+   АУДИОПЛЕЕР (глобальный, прикреплён снизу)
+   ============================================ */
+.global-player {
+  position:   fixed;
+  bottom:     0; left: 0; right: 0;
+  z-index:    200;
+  background: rgba(26, 18, 8, 0.97);
+  border-top: 2px solid var(--gold);
+  backdrop-filter: blur(8px);
+  transform:  translateY(0);
+  transition: transform 300ms var(--ease);
+  padding:    12px 32px;
+}
+
+.global-player.hidden { transform: translateY(100%); }
+
+.player__inner {
+  display:     flex;
+  align-items: center;
+  gap:         24px;
+  max-width:   var(--container);
+  margin:      0 auto;
+}
+
+.player__cover {
+  width:        48px;
+  height:       48px;
+  object-fit:   cover;
+  flex-shrink:  0;
+  border:       1px solid #333;
+}
+
+.player__info { flex-shrink: 0; min-width: 180px; }
+
+.player__title {
+  font-size:     0.85rem;
+  font-weight:   600;
+  color:         #eee;
+  white-space:   nowrap;
+  overflow:      hidden;
+  text-overflow: ellipsis;
+  max-width:     200px;
+}
+
+.player__album {
+  font-size: 0.72rem;
+  color:     #666;
+}
+
+.player__controls {
+  display:     flex;
+  align-items: center;
+  gap:         12px;
+  flex-shrink: 0;
+}
+
+.player__btn {
+  background:    none;
+  border:        none;
+  color:         #777;
+  cursor:        pointer;
+  font-size:     1rem;
+  padding:       8px;
+  border-radius: 50%;
+  transition:    color var(--dur);
+  display:       flex;
+  align-items:   center;
+}
+
+.player__btn:hover { color: var(--gold); }
+
+.player__btn--main {
+  width:         40px;
+  height:        40px;
+  border-radius: 50%;
+  border:        1.5px solid var(--gold);
+  color:         var(--gold);
+  font-size:     1.1rem;
+  justify-content: center;
+}
+
+.player__btn--main:hover { background: var(--gold); color: var(--ink); }
+
+.player__progress {
+  flex:        1;
+  display:     flex;
+  align-items: center;
+  gap:         10px;
+}
+
+.player__time {
+  font-size:  0.7rem;
+  color:      #555;
+  font-variant-numeric: tabular-nums;
+  min-width:  34px;
+}
+
+#progress-bar {
+  flex:             1;
+  -webkit-appearance: none;
+  height:           3px;
+  background:       #333;
+  border-radius:    2px;
+  outline:          none;
+  cursor:           pointer;
+}
+
+#progress-bar::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width:         12px;
+  height:        12px;
+  border-radius: 50%;
+  background:    var(--gold);
+  cursor:        pointer;
+}
+
+
+/* ============================================
+   НОВОСТИ
+   ============================================ */
+.news-grid {
+  display:               grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap:                   24px;
+}
+
+.news-card {
+  background:    var(--warm-mid);
+  border-left:   3px solid var(--gold);
+  padding:       24px;
+  transition:    border-color var(--dur), transform var(--dur);
+}
+
+.news-card:hover {
+  border-color:  var(--rust);
+  transform:     translateX(4px);
+}
+
+.news-card__date {
+  font-size:      0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color:          var(--gold);
+  margin-bottom:  10px;
+}
+
+.news-card__title {
+  font-family:   var(--serif);
+  font-size:     1.1rem;
+  font-weight:   700;
+  margin-bottom: 10px;
+  color:         var(--ink);
+}
+
+.news-card__excerpt {
+  font-size:  0.85rem;
+  color:      #666;
+  line-height: 1.6;
+}
+
+
+/* ============================================
+   ИСТОРИЯ — таймлайн
+   ============================================ */
+.timeline {
+  position:    relative;
+  padding-left: 40px;
+}
+
+/* Вертикальная линия */
+.timeline::before {
+  content:    '';
+  position:   absolute;
+  left:       12px;
+  top:        0; bottom: 0;
+  width:      1px;
+  background: var(--warm-dark);
+}
+
+.timeline-item {
+  position:      relative;
+  margin-bottom: 48px;
+}
+
+/* Кружок на линии */
+.timeline-item::before {
+  content:      '';
+  position:     absolute;
+  left:         -34px;
+  top:          6px;
+  width:        10px;
+  height:       10px;
+  border-radius: 50%;
+  background:   var(--gold);
+  border:       2px solid var(--warm-bg);
+}
+
+.timeline-item__year {
+  font-size:      0.7rem;
+  letter-spacing: 0.2em;
+  color:          var(--gold);
+  margin-bottom:  6px;
+}
+
+.timeline-item__title {
+  font-family:   var(--serif);
+  font-size:     1.3rem;
+  font-weight:   700;
+  margin-bottom: 8px;
+}
+
+.timeline-item__text {
+  font-size: 0.9rem;
+  color:     #666;
+}
+
+
+/* ============================================
+   ФУТЕР
+   ============================================ */
+.footer {
+  background:     var(--ink);
+  border-top:     2px solid var(--gold);
+  padding:        40px 0;
+  text-align:     center;
+}
+
+.footer__logo {
+  font-family:   var(--serif);
+  font-size:     1.5rem;
+  color:         var(--gold);
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+.footer__kaz {
+  font-size:      0.7rem;
+  letter-spacing: 0.3em;
+  color:          var(--gold-light);
+  opacity:        0.5;
+  margin-bottom:  24px;
+}
+
+.footer__copy {
+  font-size: 0.75rem;
+  color:     #444;
+}
+
+
+/* ============================================
+   АДАПТИВНОСТЬ
+   ============================================ */
+@media (max-width: 768px) {
+  :root { --gap: 20px; }
+
+  .nav-links     { display: none; }
+  .nav-links.open {
+    display:    flex;
+    flex-direction: column;
+    position:   absolute;
+    top:        64px; left: 0; right: 0;
+    background: var(--ink);
+    padding:    20px;
+    gap:        20px;
+    border-bottom: 1px solid #333;
+  }
+  .nav-toggle { display: block; }
+
+  .hero { min-height: 70vh; }
+
+  .albums-grid  { grid-template-columns: repeat(2, 1fr); }
+  .members-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery-grid { columns: 2; }
+
+  .global-player { padding: 10px 16px; }
+  .player__info  { display: none; }
+}
+
+@media (max-width: 480px) {
+  .albums-grid   { grid-template-columns: 1fr; }
+  .members-grid  { grid-template-columns: repeat(2, 1fr); }
+  .gallery-grid  { columns: 1; }
+}
+/* ============================================
+   ГЛОБАЛЬНЫЙ ПЛЕЕР
+   ============================================ */
+.global-player {
+  position:    fixed;
+  bottom:      0; left: 0; right: 0;
+  z-index:     300;
+  background:  rgba(20, 14, 6, 0.97);
+  border-top:  2px solid var(--gold);
+  transform:   translateY(0);
+  transition:  transform 350ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.global-player.hidden {
+  transform: translateY(100%);
+}
+
+.player__inner {
+  display:     flex;
+  align-items: center;
+  gap:         20px;
+  max-width:   var(--container);
+  margin:      0 auto;
+  padding:     10px 32px;
+  flex-wrap:   nowrap;
+}
+
+
+/* Обложка + виниловый эффект */
+.player__cover-wrap {
+  position:    relative;
+  width:       48px;
+  height:      48px;
+  flex-shrink: 0;
+}
+
+.player__cover {
+  width:      100%;
+  height:     100%;
+  object-fit: cover;
+  border:     1px solid #333;
+}
+
+.player__vinyl-wrap {
+  position: absolute;
+  inset:    0;
+  display:  flex;
+  align-items:   center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.player__vinyl {
+  width:         42px;
+  height:        42px;
+  border-radius: 50%;
+  border:        2px solid #111;
+  background:    conic-gradient(
+    #0e0e0e 0deg,
+    #1a1a1a 15deg,
+    #0e0e0e 30deg,
+    #1a1a1a 45deg,
+    #0e0e0e 60deg,
+    #1a1a1a 75deg,
+    #0e0e0e 90deg,
+    #1a1a1a 105deg,
+    #0e0e0e 120deg,
+    #1a1a1a 135deg,
+    #0e0e0e 150deg,
+    #1a1a1a 165deg,
+    #0e0e0e 180deg,
+    #1a1a1a 195deg,
+    #0e0e0e 210deg,
+    #1a1a1a 225deg,
+    #0e0e0e 240deg,
+    #1a1a1a 255deg,
+    #0e0e0e 270deg,
+    #1a1a1a 285deg,
+    #0e0e0e 300deg,
+    #1a1a1a 315deg,
+    #0e0e0e 330deg,
+    #1a1a1a 345deg,
+    #0e0e0e 360deg
+  );
+  display:     flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+}
+
+.player__vinyl-center {
+  width:         10px;
+  height:        10px;
+  border-radius: 50%;
+  background:    var(--gold);
+  z-index:       1;
+}
+
+
+/* Мета-информация */
+.player__info {
+  flex:      1;
+  min-width: 0;
+  max-width: 220px;
+}
+
+.player__title {
+  font-size:     0.85rem;
+  font-weight:   600;
+  color:         #eee;
+  white-space:   nowrap;
+  overflow:      hidden;
+  text-overflow: ellipsis;
+}
+
+.player__album {
+  font-size:   0.7rem;
+  color:       #555;
+  margin-top:  2px;
+  white-space: nowrap;
+  overflow:    hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* Кнопки управления */
+.player__controls {
+  display:     flex;
+  align-items: center;
+  gap:         6px;
+  flex-shrink: 0;
+}
+
+.player__btn {
+  background:    none;
+  border:        none;
+  color:         #666;
+  cursor:        pointer;
+  padding:       8px;
+  border-radius: 50%;
+  display:       flex;
+  align-items:   center;
+  justify-content: center;
+  transition:    color 150ms, background 150ms;
+  line-height:   1;
+}
+
+.player__btn:hover {
+  color:      var(--gold);
+  background: rgba(201, 147, 58, 0.08);
+}
+
+.player__btn--main {
+  width:         40px;
+  height:        40px;
+  border-radius: 50%;
+  border:        1.5px solid var(--gold);
+  color:         var(--gold);
+  font-size:     1rem;
+  padding:       0;
+}
+
+.player__btn--main:hover {
+  background: var(--gold);
+  color:      var(--ink);
+}
+
+.player__btn--active {
+  color:      var(--gold);
+}
+
+.player__btn--active:hover {
+  color:      var(--gold-light);
+}
+
+
+/* Прогресс-бар */
+.player__progress {
+  flex:        1;
+  display:     flex;
+  align-items: center;
+  gap:         10px;
+  min-width:   0;
+}
+
+.player__time {
+  font-size:  0.7rem;
+  color:      #555;
+  font-variant-numeric: tabular-nums;
+  min-width:  32px;
+  flex-shrink: 0;
+  font-family: monospace;
+}
+
+.player__progress-track {
+  flex:         1;
+  height:       20px;
+  display:      flex;
+  align-items:  center;
+  position:     relative;
+  cursor:       pointer;
+}
+
+/* Визуальная дорожка */
+.player__progress-fill {
+  position:     absolute;
+  left:         0;
+  width:        0%;
+  height:       3px;
+  background:   var(--gold);
+  border-radius: 2px;
+  pointer-events: none;
+  transition:   width 0.1s linear;
+}
+
+/* Точка-ручка поверх */
+.player__progress-fill::after {
+  content:       '';
+  position:      absolute;
+  right:         -5px;
+  top:           -3px;
+  width:         10px;
+  height:        10px;
+  border-radius: 50%;
+  background:    var(--gold);
+  opacity:       0;
+  transition:    opacity 150ms;
+}
+
+.player__progress-track:hover .player__progress-fill::after {
+  opacity: 1;
+}
+
+/* HTML range поверх всего (прозрачный, для событий) */
+.player__progress-bar {
+  position:   absolute;
+  inset:      0;
+  width:      100%;
+  opacity:    0;
+  cursor:     pointer;
+  margin:     0;
+  height:     100%;
+}
+
+
+/* Громкость */
+.player__volume {
+  display:     flex;
+  align-items: center;
+  gap:         6px;
+  flex-shrink: 0;
+}
+
+.player__vol-slider {
+  width:           72px;
+  accent-color:    var(--gold);
+  cursor:          pointer;
+}
+
+
+/* Плейлист */
+.player__playlist-wrap {
+  max-height:   280px;
+  overflow-y:   auto;
+  border-top:   1px solid #1e1e1e;
+  max-width:    var(--container);
+  margin:       0 auto;
+  padding:      0 32px 8px;
+}
+
+.player__playlist {
+  list-style: none;
+  padding:    0;
+  margin:     0;
+}
+
+.pl-item {
+  display:     flex;
+  align-items: center;
+  gap:         12px;
+  padding:     8px 10px;
+  cursor:      pointer;
+  border-radius: 4px;
+  transition:  background 150ms;
+  outline:     none;
+}
+
+.pl-item:hover,
+.pl-item:focus { background: rgba(201, 147, 58, 0.07); }
+
+.pl-item--active { background: rgba(201, 147, 58, 0.12); }
+
+.pl-num {
+  min-width: 20px;
+  text-align: right;
+  position:   relative;
+}
+
+.pl-num-text {
+  font-size:    0.7rem;
+  color:        #444;
+  font-family:  monospace;
+}
+
+.pl-bars {
+  display:     none;
+  gap:         2px;
+  align-items: flex-end;
+  height:      14px;
+}
+
+/* Эквалайзер-анимация на активном треке */
+.pl-item--active .pl-num-text   { display: none; }
+.pl-item--active .pl-bars       { display: flex; }
+
+.pl-item--active:not(.pl-item--playing) .pl-bars {
+  opacity: 0.4;
+}
+
+.pl-bar {
+  width:        3px;
+  background:   var(--gold);
+  border-radius: 1px;
+}
+
+.pl-item--playing .pl-bar {
+  animation: pl-bounce 0.8s ease-in-out infinite;
+}
+
+.pl-bar:nth-child(1) { height: 40%; }
+.pl-bar:nth-child(2) { height: 60%; animation-delay: 0.15s; }
+.pl-bar:nth-child(3) { height: 90%; animation-delay: 0.30s; }
+
+@keyframes pl-bounce {
+  0%, 100% { transform: scaleY(1); }
+  50%       { transform: scaleY(1.9); }
+}
+
+.pl-title {
+  flex:          1;
+  font-size:     0.82rem;
+  color:         #aaa;
+  white-space:   nowrap;
+  overflow:      hidden;
+  text-overflow: ellipsis;
+}
+
+.pl-item--active .pl-title {
+  color:       var(--gold);
+  font-weight: 500;
+}
+
+.pl-duration {
+  font-size:  0.7rem;
+  color:      #444;
+  font-family: monospace;
+  flex-shrink: 0;
+}
+
+.pl-item--active .pl-duration { color: #666; }
+
+
+/* Отступ страницы, чтобы плеер не перекрывал контент */
+body:has(#global-player:not(.hidden)) main {
+  padding-bottom: 76px;
+}
+
+
+/* Адаптив */
+@media (max-width: 768px) {
+  .player__inner     { padding: 8px 16px; gap: 10px; }
+  .player__info      { display: none; }
+  .player__vol-slider{ display: none; }
+  .player__cover-wrap{ width: 40px; height: 40px; }
+
+  .player__playlist-wrap { padding: 0 16px 8px; }
+}

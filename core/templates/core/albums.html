@@ -1,0 +1,191 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Альбомы — Дос-Мукасан{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HERO -->
+<section class="page-hero page-hero--dark">
+  <div class="container">
+    <p class="section-label">Дискография</p>
+    <h1 class="page-hero__title">Альбомы</h1>
+    <p class="page-hero__sub">
+      {{ albums|length }} альбом{{ albums|length|pluralize:",,ов" }}
+      — полная история звука
+    </p>
+  </div>
+</section>
+
+<div class="ornament-divider"></div>
+
+{% if albums %}
+
+<!-- ФИЛЬТРАЦИЯ ПО ДЕСЯТИЛЕТИЯМ -->
+<section class="section section--compact">
+  <div class="container">
+    <div class="decade-filter" id="decade-filter">
+      <button class="decade-btn decade-btn--active"
+              data-decade="all">
+        Все годы
+      </button>
+      <button class="decade-btn" data-decade="1960">1960-е</button>
+      <button class="decade-btn" data-decade="1970">1970-е</button>
+      <button class="decade-btn" data-decade="1980">1980-е</button>
+      <button class="decade-btn" data-decade="1990">1990-е</button>
+      <button class="decade-btn" data-decade="2000">2000-е</button>
+      <button class="decade-btn" data-decade="2010">2010-е</button>
+      <button class="decade-btn" data-decade="2020">2020-е</button>
+    </div>
+  </div>
+</section>
+
+<!-- СЕТКА АЛЬБОМОВ -->
+<section class="section section--top-flush">
+  <div class="container">
+    <div class="albums-grid albums-grid--full" id="albums-grid">
+
+      {% for album in albums %}
+      <a href="{% url 'core:album_detail' album.slug %}"
+         class="album-card"
+         data-year="{{ album.year }}"
+         data-decade="{{ album.year|slugify|slice:':3' }}0">
+
+        <!-- Обложка -->
+        <div class="album-card__cover">
+          {% if album.cover %}
+            <img src="{{ album.cover.url }}"
+                 alt="{{ album.title }}"
+                 loading="lazy">
+          {% else %}
+            <!-- Плейсхолдер с номером альбома -->
+            <div class="album-card__cover-placeholder">
+              <span class="placeholder-num">
+                {{ forloop.counter }}
+              </span>
+              <span class="placeholder-note">♪</span>
+            </div>
+          {% endif %}
+
+          <!-- Оверлей при наведении -->
+          <div class="album-card__overlay">
+            <span class="album-card__play-btn">▶</span>
+            <span class="album-card__track-count">
+              {{ album.songs.count }}
+              трек{{ album.songs.count|pluralize:",,ов" }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Золотая полоска анимации -->
+        <div class="album-card__bar"></div>
+
+        <!-- Мета-информация -->
+        <div class="album-card__meta">
+          <p class="album-card__title">{{ album.title }}</p>
+          <p class="album-card__year">{{ album.year }}</p>
+
+          {% if album.description %}
+          <p class="album-card__desc">
+            {{ album.description|truncatewords:12 }}
+          </p>
+          {% endif %}
+
+          <!-- Участники альбома (мини-аватары) -->
+          {% if album.members.all %}
+          <div class="album-card__members">
+            {% for member in album.members.all|slice:":4" %}
+            <span class="album-card__member-dot"
+                  title="{{ member.name }}">
+              {% if member.photo %}
+                <img src="{{ member.photo.url }}"
+                     alt="{{ member.name }}">
+              {% else %}
+                {{ member.name|slice:":1" }}
+              {% endif %}
+            </span>
+            {% endfor %}
+            {% if album.members.count > 4 %}
+            <span class="album-card__member-dot album-card__member-dot--more">
+              +{{ album.members.count|add:"-4" }}
+            </span>
+            {% endif %}
+          </div>
+          {% endif %}
+        </div>
+
+      </a>
+      {% endfor %}
+
+    </div>
+
+    <!-- Счётчик результатов -->
+    <p class="albums-count" id="albums-count">
+      Показано: <strong>{{ albums|length }}</strong> альбомов
+    </p>
+  </div>
+</section>
+
+{% else %}
+
+<!-- ПУСТОЕ СОСТОЯНИЕ -->
+<section class="section">
+  <div class="container container--narrow">
+    <div class="empty-state">
+      <p class="empty-state__icon">♫</p>
+      <p class="empty-state__text">
+        Альбомы пока не добавлены. Загляните позже.
+      </p>
+      <a href="{% url 'core:home' %}" class="btn btn--ghost">
+        На главную
+      </a>
+    </div>
+  </div>
+</section>
+
+{% endif %}
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+(function () {
+  const btns  = document.querySelectorAll('.decade-btn');
+  const cards = document.querySelectorAll('#albums-grid .album-card');
+  const count = document.getElementById('albums-count');
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+
+      // Активная кнопка
+      btns.forEach(b => b.classList.remove('decade-btn--active'));
+      btn.classList.add('decade-btn--active');
+
+      const decade = btn.dataset.decade;
+      let visible  = 0;
+
+      cards.forEach(card => {
+        const year    = parseInt(card.dataset.year, 10);
+        const matches = decade === 'all' ||
+                        (year >= parseInt(decade) &&
+                         year < parseInt(decade) + 10);
+
+        card.style.display   = matches ? '' : 'none';
+        card.style.opacity   = matches ? '1' : '0';
+        if (matches) visible++;
+      });
+
+      // Обновляем счётчик
+      if (count) {
+        const label = decade === 'all'
+          ? `Показано: <strong>${visible}</strong> альбомов`
+          : `Показано: <strong>${visible}</strong> альбомов
+             за <strong>${decade}-е</strong>`;
+        count.innerHTML = label;
+      }
+    });
+  });
+})();
+</script>
+{% endblock %}

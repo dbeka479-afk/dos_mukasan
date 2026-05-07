@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Дос-Мукасан{% endblock %}</title>
+
+  <!-- Google Fonts: Playfair для заголовков, Inter для тела -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+  <!-- Навигация -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="{% url 'core:home' %}" class="nav-brand">
+        <span class="brand-kaz">ДОС-МУКАСАН</span>
+        <span class="brand-sub">1967 – настоящее время</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="{% url 'core:history' %}">История</a></li>
+        <li><a href="{% url 'core:members' %}">Участники</a></li>
+        <li><a href="{% url 'core:albums' %}">Альбомы</a></li>
+        <li><a href="{% url 'core:gallery' %}">Галерея</a></li>
+        <li><a href="{% url 'core:news' %}">Новости</a></li>
+      </ul>
+      <!-- Гамбургер-кнопка для мобильных -->
+      <button class="nav-toggle" aria-label="Меню">&#9776;</button>
+    </div>
+  </nav>
+
+  <!-- Глобальный плеер — вставить перед </body> -->
+<div id="global-player" class="global-player hidden" role="region"
+     aria-label="Аудиоплеер">
+  <div class="player__inner">
+
+    <!-- Обложка (вращается при воспроизведении) -->
+    <div class="player__cover-wrap">
+      <img id="player-cover" src="" alt="обложка альбома"
+           class="player__cover">
+      <div class="player__vinyl-wrap" aria-hidden="true">
+        <div id="player-vinyl" class="player__vinyl">
+          <div class="player__vinyl-center"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Мета-информация -->
+    <div class="player__info">
+      <div id="player-title" class="player__title">—</div>
+      <div id="player-album" class="player__album">—</div>
+    </div>
+
+    <!-- Основные кнопки -->
+    <div class="player__controls" role="group" aria-label="Управление">
+      <button id="btn-shuffle" class="player__btn"
+              title="Перемешать" aria-label="Перемешать">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <polyline points="16 3 21 3 21 8"/>
+          <line x1="4" y1="20" x2="21" y2="3"/>
+          <polyline points="21 16 21 21 16 21"/>
+          <line x1="15" y1="15" x2="21" y2="21"/>
+        </svg>
+      </button>
+
+      <button id="btn-prev" class="player__btn"
+              title="Предыдущий" aria-label="Предыдущий трек">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <polygon points="19 20 9 12 19 4" fill="currentColor" stroke="none"/>
+          <line x1="5" y1="19" x2="5" y2="5"/>
+        </svg>
+      </button>
+
+      <button id="btn-play" class="player__btn player__btn--main"
+              title="Воспроизвести" aria-label="Воспроизвести">
+        ▶
+      </button>
+
+      <button id="btn-next" class="player__btn"
+              title="Следующий" aria-label="Следующий трек">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <polygon points="5 4 15 12 5 20" fill="currentColor" stroke="none"/>
+          <line x1="19" y1="5" x2="19" y2="19"/>
+        </svg>
+      </button>
+
+      <button id="btn-repeat" class="player__btn"
+              title="Повтор" aria-label="Повтор трека">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <polyline points="17 1 21 5 17 9"/>
+          <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+          <polyline points="7 23 3 19 7 15"/>
+          <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Прогресс -->
+    <div class="player__progress" role="group" aria-label="Прогресс">
+      <span id="time-current" class="player__time"
+            aria-label="Текущее время">0:00</span>
+
+      <div id="progress-track" class="player__progress-track"
+           role="presentation">
+        <div id="progress-fill" class="player__progress-fill"></div>
+        <input type="range" id="progress-bar"
+               class="player__progress-bar"
+               min="0" max="100" step="0.1" value="0"
+               aria-label="Перемотка">
+      </div>
+
+      <span id="time-total" class="player__time"
+            aria-label="Общее время">0:00</span>
+    </div>
+
+    <!-- Громкость -->
+    <div class="player__volume" role="group" aria-label="Громкость">
+      <button id="btn-mute" class="player__btn"
+              aria-label="Выключить звук">🔉</button>
+      <input type="range" id="vol-slider"
+             min="0" max="100" step="1" value="80"
+             class="player__vol-slider"
+             aria-label="Уровень громкости">
+    </div>
+
+    <!-- Скрытый audio-тег -->
+    <audio id="audio-element" preload="none"></audio>
+  </div>
+
+  <!-- Плейлист (раскрывается по кнопке) -->
+  <div class="player__playlist-wrap" id="playlist-wrap" hidden>
+    <ul class="player__playlist" id="player-playlist"
+        role="list" aria-label="Плейлист"></ul>
+  </div>
+</div>
+
+  <!-- Основной контент -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Футер -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2024 Дос-Мукасан. Культурное наследие Казахстана.</p>
+      <p class="footer-kaz">Қазақстанның мәдени мұрасы</p>
+    </div>
+  </footer>
+
+  <script src="{% static 'js/player.js' %}"></script>
+  <script src="{% static 'js/main.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,192 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Дос-Мукасан — Легенда казахской музыки{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__ornament-wrap">
+    <svg class="hero__ornament" viewBox="0 0 400 400" fill="none"
+         xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="200" cy="200" r="180" stroke="#C9933A" stroke-width="0.8"/>
+      <circle cx="200" cy="200" r="140" stroke="#C9933A" stroke-width="0.4"/>
+      <circle cx="200" cy="200" r="100" stroke="#C9933A" stroke-width="0.4"/>
+      <path d="M200 20 L214 186 L380 200 L214 214 L200 380
+               L186 214 L20 200 L186 186 Z"
+            stroke="#C9933A" stroke-width="0.8" fill="none"/>
+      <path d="M200 60 L210 190 L340 200 L210 210 L200 340
+               L190 210 L60 200 L190 190 Z"
+            stroke="#C9933A" stroke-width="0.4" fill="none"/>
+      <circle cx="200" cy="200" r="12" stroke="#C9933A" stroke-width="0.8"/>
+      <circle cx="200" cy="200" r="4"  fill="#C9933A" opacity="0.4"/>
+      {% for i in "12345678" %}
+      {% endfor %}
+    </svg>
+  </div>
+
+  <div class="container">
+    <div class="hero__content">
+      <p class="hero__kaz">Қазақстанның мәдени мұрасы</p>
+      <h1 class="hero__title">
+        Дос-<em>Мукасан</em>
+      </h1>
+      <p class="hero__year">Алматы · 1967 – настоящее время</p>
+      <p class="hero__desc">
+        Первая казахская рок-группа, покорившая сердца миллионов.
+        Полвека живой музыки, национальных мелодий и мирового звука.
+      </p>
+      <div class="hero__actions">
+        <a href="{% url 'core:albums' %}" class="btn btn--primary">
+          Слушать альбомы
+        </a>
+        <a href="{% url 'core:history' %}" class="btn btn--ghost">
+          История группы
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ornament-divider"></div>
+
+<!-- ПОСЛЕДНИЕ АЛЬБОМЫ -->
+{% if latest_albums %}
+<section class="section">
+  <div class="container">
+    <p class="section-label">Дискография</p>
+    <div class="section-header-row">
+      <h2 class="section__title">Альбомы</h2>
+      <a href="{% url 'core:albums' %}" class="section__link">
+        Все альбомы →
+      </a>
+    </div>
+
+    <div class="albums-grid">
+      {% for album in latest_albums %}
+      <a href="{% url 'core:album_detail' album.slug %}"
+         class="album-card">
+        <div class="album-card__cover">
+          {% if album.cover %}
+            <img src="{{ album.cover.url }}"
+                 alt="{{ album.title }}"
+                 loading="lazy">
+          {% else %}
+            <div class="album-card__cover-placeholder">♪</div>
+          {% endif %}
+          <div class="album-card__overlay">
+            <span class="album-card__play-btn" aria-hidden="true">▶</span>
+          </div>
+        </div>
+        <div class="album-card__bar"></div>
+        <p class="album-card__title">{{ album.title }}</p>
+        <p class="album-card__year">{{ album.year }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<div class="ornament-divider"></div>
+{% endif %}
+
+<!-- УЧАСТНИКИ -->
+{% if members %}
+<section class="section section--alt">
+  <div class="container">
+    <p class="section-label">Состав</p>
+    <div class="section-header-row">
+      <h2 class="section__title">Участники</h2>
+      <a href="{% url 'core:members' %}" class="section__link">
+        Все участники →
+      </a>
+    </div>
+
+    <div class="members-grid">
+      {% for member in members %}
+      <a href="{% url 'core:member_detail' member.slug %}"
+         class="member-card">
+        <div class="member-card__photo-wrap">
+          {% if member.photo %}
+            <img src="{{ member.photo.url }}"
+                 alt="{{ member.name }}"
+                 class="member-card__photo"
+                 loading="lazy">
+          {% else %}
+            <div class="member-card__avatar">
+              {{ member.name|slice:":2"|upper }}
+            </div>
+          {% endif %}
+        </div>
+        <p class="member-card__name">{{ member.name }}</p>
+        <p class="member-card__role">{{ member.role }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<div class="ornament-divider"></div>
+{% endif %}
+
+<!-- НОВОСТИ -->
+{% if latest_news %}
+<section class="section">
+  <div class="container">
+    <p class="section-label">Последнее</p>
+    <div class="section-header-row">
+      <h2 class="section__title">Новости</h2>
+      <a href="{% url 'core:news' %}" class="section__link">
+        Все новости →
+      </a>
+    </div>
+
+    <div class="news-grid">
+      {% for post in latest_news %}
+      <a href="{% url 'core:news_detail' post.slug %}"
+         class="news-card">
+        <p class="news-card__date">
+          {{ post.published_at|date:"d F Y" }}
+        </p>
+        <h3 class="news-card__title">{{ post.title }}</h3>
+        <p class="news-card__excerpt">
+          {{ post.content|truncatewords:20 }}
+        </p>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ФОТО-ТИЗЕР -->
+{% if featured_photos %}
+<div class="ornament-divider"></div>
+<section class="section section--alt">
+  <div class="container">
+    <p class="section-label">Архив</p>
+    <div class="section-header-row">
+      <h2 class="section__title">Фотогалерея</h2>
+      <a href="{% url 'core:gallery' %}" class="section__link">
+        Открыть галерею →
+      </a>
+    </div>
+
+    <div class="featured-photos">
+      {% for photo in featured_photos %}
+      <a href="{% url 'core:gallery' %}" class="gallery-item">
+        <img src="{{ photo.image.url }}"
+             alt="{{ photo.caption }}"
+             loading="lazy">
+        {% if photo.caption %}
+        <p class="gallery-item__caption">{{ photo.caption }}</p>
+        {% endif %}
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% endblock %}

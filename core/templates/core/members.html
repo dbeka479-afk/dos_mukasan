@@ -1,0 +1,142 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Участники — Дос-Мукасан{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HERO -->
+<section class="page-hero page-hero--dark">
+  <div class="container">
+    <p class="section-label">Люди</p>
+    <h1 class="page-hero__title">Участники</h1>
+    <p class="page-hero__sub">
+      Музыканты, чьи голоса и инструменты сложили звук эпохи
+    </p>
+  </div>
+</section>
+
+<div class="ornament-divider"></div>
+
+<!-- АКТИВНЫЕ УЧАСТНИКИ -->
+{% with active=members|dictsort:"order" %}
+{% if active %}
+<section class="section">
+  <div class="container">
+    <p class="section-label">Текущий состав</p>
+    <h2 class="section__title">Действующие участники</h2>
+
+    <div class="members-grid members-grid--large">
+      {% for member in active %}
+      {% if member.is_active %}
+      <a href="{% url 'core:member_detail' member.slug %}"
+         class="member-card member-card--large">
+
+        <div class="member-card__photo-wrap">
+          {% if member.photo %}
+            <img src="{{ member.photo.url }}"
+                 alt="{{ member.name }}"
+                 class="member-card__photo"
+                 loading="lazy">
+          {% else %}
+            <div class="member-card__avatar">
+              {{ member.name|slice:":2"|upper }}
+            </div>
+          {% endif %}
+          <div class="member-card__badge member-card__badge--active">
+            Активный
+          </div>
+        </div>
+
+        <div class="member-card__body">
+          <p class="member-card__name">{{ member.name }}</p>
+          <p class="member-card__role">{{ member.role }}</p>
+          {% if member.bio %}
+          <p class="member-card__bio">
+            {{ member.bio|truncatewords:18 }}
+          </p>
+          {% endif %}
+        </div>
+
+      </a>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<div class="ornament-divider"></div>
+{% endif %}
+{% endwith %}
+
+<!-- БЫВШИЕ УЧАСТНИКИ -->
+{% with past=members %}
+{% if past %}
+<section class="section section--alt">
+  <div class="container">
+    <p class="section-label">История состава</p>
+    <h2 class="section__title">Бывшие участники</h2>
+
+    <div class="members-grid">
+      {% for member in past %}
+      {% if not member.is_active %}
+      <a href="{% url 'core:member_detail' member.slug %}"
+         class="member-card">
+
+        <div class="member-card__photo-wrap">
+          {% if member.photo %}
+            <img src="{{ member.photo.url }}"
+                 alt="{{ member.name }}"
+                 class="member-card__photo member-card__photo--past"
+                 loading="lazy">
+          {% else %}
+            <div class="member-card__avatar member-card__avatar--muted">
+              {{ member.name|slice:":2"|upper }}
+            </div>
+          {% endif %}
+          {% if member.death_date %}
+          <div class="member-card__badge member-card__badge--memorial">
+            Памяти
+          </div>
+          {% endif %}
+        </div>
+
+        <p class="member-card__name">{{ member.name }}</p>
+        <p class="member-card__role">{{ member.role }}</p>
+
+        {% if member.birth_date %}
+        <p class="member-card__dates">
+          {{ member.birth_date|date:"Y" }}
+          {% if member.death_date %}
+            – {{ member.death_date|date:"Y" }}
+          {% endif %}
+        </p>
+        {% endif %}
+
+      </a>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endwith %}
+
+<!-- ПУСТОЕ СОСТОЯНИЕ -->
+{% if not members %}
+<section class="section">
+  <div class="container container--narrow">
+    <div class="empty-state">
+      <p class="empty-state__icon">♪</p>
+      <p class="empty-state__text">
+        Информация об участниках пока добавляется.
+      </p>
+      <a href="{% url 'core:home' %}" class="btn btn--ghost">
+        На главную
+      </a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% endblock %}
